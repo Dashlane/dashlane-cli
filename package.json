@@ -28,6 +28,7 @@
         "start": "node dist/index.cjs",
         "start:dev": "node build/index.js",
         "pkg:linux": "pkg ./dist -t node24-linux-x64 -o bundle/dcli-linux -C GZip --public --public-packages tslib,thirty-two,node-hkdf-sync,vows --no-bytecode",
+        "pkg:linux-arm": "pkg ./dist -t node24-linux-arm64 -o bundle/dcli-linux-arm -C GZip --public --public-packages tslib,thirty-two,node-hkdf-sync,vows --no-bytecode",
         "pkg:macos": "pkg ./dist -t node24-macos-x64 -o bundle/dcli-macos -C GZip --public --public-packages tslib,thirty-two,node-hkdf-sync,vows --no-bytecode",
         "pkg:macos-arm": "pkg ./dist -t node24-macos-arm64 -o bundle/dcli-macos-arm -C GZip --public --public-packages tslib,thirty-two,node-hkdf-sync,vows --no-bytecode --no-native-build",
         "pkg:win": "pkg ./dist -t node24-win-x64 -o bundle/dcli-win.exe -C GZip --public --public-packages tslib,thirty-two,node-hkdf-sync,vows --no-bytecode",

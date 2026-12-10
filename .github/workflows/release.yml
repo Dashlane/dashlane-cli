@@ -19,6 +19,8 @@ jobs:
                       extension: .exe
                     - host: ubuntu-latest
                       target: linux-x64
+                    - host: ubuntu-24.04-arm
+                      target: linux-arm64
         runs-on: ${{ matrix.settings.host }}
         name: dev build - ${{ matrix.settings.target }} - node@24
         steps:
@@ -110,6 +112,7 @@ jobs:
               with:
                   files: |
                       artifacts/dcli-linux-x64/dcli-linux-x64
+                      artifacts/dcli-linux-arm64/dcli-linux-arm64
                       artifacts/dcli-macos-x64/dcli-macos-x64
                       artifacts/dcli-macos-arm64/dcli-macos-arm64
                       artifacts/dcli-win-x64/dcli-win-x64.exe
