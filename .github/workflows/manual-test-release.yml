@@ -35,6 +35,11 @@ jobs:
             - run: |
                   yarn dlx @yao-pkg/pkg@6.25.0 ./dist -t node24-${{ matrix.settings.target }} -o bundle/dcli-${{ matrix.settings.target }}${{ matrix.settings.extension }} -C Brotli "--public" "--public-packages" "tslib,thirty-two,node-hkdf-sync,vows" "--no-bytecode"
 
+            # make sure the bundled binary starts before it gets released
+            - name: Smoke test binary
+              run: ./bundle/dcli-${{ matrix.settings.target }}${{ matrix.settings.extension }} --version
+              shell: bash
+
             - name: Archive binary artifact
               uses: actions/upload-artifact@v7
               with:
