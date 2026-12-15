@@ -7,9 +7,9 @@ jobs:
         strategy:
             matrix:
                 settings:
-                    - host: macos-13
+                    - host: macos-15-intel
                       target: macos-x64
-                    - host: macos-14
+                    - host: macos-15
                       target: macos-arm64
                     - host: windows-2022
                       target: win-x64
@@ -25,17 +25,15 @@ jobs:
               with:
                   node-version: 24.x
 
-            - if: matrix.settings.host == 'macos-14'
+            - if: runner.os == 'macOS'
               run: brew install python-setuptools
-            - if: matrix.settings.host == 'macos-13'
-              run: pip install setuptools
             - run: yarn
             - run: yarn run build
             # remove dev dependencies before packaging
             - run: yarn workspaces focus --all --production
             # package final binaries
             - run: |
-                  yarn dlx @yao-pkg/pkg@6.1.1 ./dist -t node24-${{ matrix.settings.target }} -o bundle/dcli-${{ matrix.settings.target }}${{ matrix.settings.extension }} -C Brotli "--public" "--public-packages" "tslib,thirty-two,node-hkdf-sync,vows" "--no-bytecode"
+                  yarn dlx @yao-pkg/pkg@6.25.0 ./dist -t node24-${{ matrix.settings.target }} -o bundle/dcli-${{ matrix.settings.target }}${{ matrix.settings.extension }} -C Brotli "--public" "--public-packages" "tslib,thirty-two,node-hkdf-sync,vows" "--no-bytecode"
 
             - name: Archive binary artifact
               uses: actions/upload-artifact@v7
