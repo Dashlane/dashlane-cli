@@ -1,10 +1,23 @@
 name: Test to bundle release artifacts
 
-on: [workflow_dispatch]
+on:
+    workflow_dispatch:
+    pull_request:
+        branches:
+            - master
+        paths-ignore:
+            - 'documentation/**'
+
+# cancel the previous run when a PR gets new commits
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
 
 jobs:
     build:
         strategy:
+            # keep the other platforms running when one fails, to see every broken binary
+            fail-fast: false
             matrix:
                 settings:
                     - host: macos-15-intel
