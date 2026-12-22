@@ -16,6 +16,8 @@ jobs:
                       extension: .exe
                     - host: ubuntu-latest
                       target: linux-x64
+                    - host: ubuntu-24.04-arm
+                      target: linux-arm64
         runs-on: ${{ matrix.settings.host }}
         name: dev build - ${{ matrix.settings.target }} - node@24
         steps:

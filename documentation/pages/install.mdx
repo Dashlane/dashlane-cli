@@ -7,10 +7,10 @@ The Dashlane CLI can be installed in multiple ways.
 You can either install it using :
 
 -   [Homebrew](https://brew.sh/) on **macOS** and **Linux**
--   download the packaged executables for **Windows**, **macOS** and **Linux** on x64 architectures.
+-   download the packaged executables for **Windows** (x64), **macOS** (x64 and arm64) and **Linux** (x64 and arm64).
 -   manually with [Yarn](https://yarnpkg.com/)
 
-<Tabs items={['Homebrew', 'Packaged Executables (x64 only)', 'Manually with Yarn']}>
+<Tabs items={['Homebrew', 'Packaged Executables', 'Manually with Yarn']}>
     <Tabs.Tab>
     You can install the Dashlane CLI using [Homebrew](https://brew.sh/), a package manager for __macOS__ and __Linux__.
     
@@ -29,7 +29,17 @@ You can either install it using :
     The CLI is now installed on your machine, it will be updated automatically when a new version is released.
     </Tabs.Tab>
     <Tabs.Tab>
-    Head to the [releases page](https://github.com/Dashlane/dashlane-cli/releases) and download the latest version of the CLI for your platform (Windows, macOS or Linux).
+    Head to the [releases page](https://github.com/Dashlane/dashlane-cli/releases) and download the latest version of the CLI for your platform:
+
+    | Platform | Binary |
+    | --- | --- |
+    | macOS (Intel) | `dcli-macos-x64` |
+    | macOS (Apple Silicon) | `dcli-macos-arm64` |
+    | Linux (x64) | `dcli-linux-x64` |
+    | Linux (arm64) | `dcli-linux-arm64` |
+    | Windows (x64) | `dcli-win-x64.exe` |
+
+    The commands below use `dcli-macos-x64`: replace it with the name of the binary you downloaded.
 
     You may need to mark the binary as executable (on macOS and Linux):
 
@@ -49,7 +59,7 @@ You can either install it using :
     # On macOS:
     mv dcli-macos-x64 /usr/local/bin/dcli
 
-    # On Linux:
+    # On Linux (use dcli-linux-arm64 on arm64):
     mv dcli-linux-x64 /usr/local/bin/dcli
 
     # On Windows:
