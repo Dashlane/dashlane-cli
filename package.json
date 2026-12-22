@@ -14,7 +14,8 @@
             "../node_modules/@json2csv/formatters/dist/**/*",
             "../node_modules/@json2csv/transforms/dist/**/*",
             "../node_modules/@streamparser/json/dist/**/*",
-            "../node_modules/node-mac-auth/build/Release/auth.node"
+            "../node_modules/node-mac-auth/build/Release/auth.node",
+            "../node_modules/playwright-core/browsers.json"
         ],
         "ignore": [
             "**/*/better-sqlite3/deps/**/*"
